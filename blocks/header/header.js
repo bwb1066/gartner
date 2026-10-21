@@ -1,5 +1,6 @@
 import { getConfig, getMetadata } from '../../scripts/ak.js';
 import { loadFragment } from '../fragment/fragment.js';
+import { SPARKLE_SVG } from '../../scripts/sparkle-icon.js';
 
 const { locale } = getConfig();
 
@@ -156,7 +157,19 @@ function buildSearch(hint) {
   form.className = 'header-search';
   form.setAttribute('role', 'search');
   form.action = '/en/search';
-  form.innerHTML = '<label><span class="a11y">Search Gartner</span><input type="search" name="keywords" placeholder="Search Gartner" autocomplete="off"></label>';
+  // WebMCP: lets AI agents call the search form as a tool.
+  form.setAttribute('toolname', 'search_or_ask');
+  form.setAttribute('tooldescription', 'Search Gartner or ask the Gartner Concierge a question about insights, research tools, conferences or services. Opens the concierge with the answer.');
+  form.innerHTML = '<label><span class="a11y">Search or ask Gartner</span><input type="search" name="keywords" placeholder="Search or ask a question" autocomplete="off" toolparamdescription="A topic or question, e.g. how should a CIO prioritize AI investments"></label>';
+  // Search is answered by the Brand Concierge (grounded on gartner.com), not a results page.
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = form.keywords.value.trim();
+    if (!q) return;
+    form.keywords.value = '';
+    form.classList.remove('is-open');
+    import('../../scripts/brand-concierge-trigger.js').then(({ default: open }) => open(q));
+  });
   if (hint) {
     hint.className = 'header-search-hint';
     form.append(hint);
@@ -183,6 +196,21 @@ function buildSearch(hint) {
  * for personalized search results.") and a bold link is the CTA; both are
  * lifted out — the CTA moves into the main row.
  */
+// Brand Concierge trigger (sparkle icon); opens the shared widget on demand.
+function conciergeButton(className) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = `header-concierge ${className}`;
+  btn.setAttribute('aria-label', 'Ask the Gartner Concierge');
+  btn.innerHTML = SPARKLE_SVG;
+  btn.querySelector('svg')?.classList.add('header-icon');
+  btn.addEventListener('click', async () => {
+    const { default: open } = await import('../../scripts/brand-concierge-trigger.js');
+    open();
+  });
+  return btn;
+}
+
 function buildUtility(section, cta) {
   const list = section?.querySelector('ul') || document.createElement('ul');
   list.className = 'header-utility-list';
@@ -199,7 +227,10 @@ function buildUtility(section, cta) {
       li.remove();
     }
   });
-  list.prepend(buildSearch(hint));
+  const concierge = document.createElement('li');
+  concierge.className = 'header-utility-concierge';
+  concierge.append(conciergeButton('header-concierge-utility'));
+  list.prepend(buildSearch(hint), concierge);
   const bar = document.createElement('div');
   bar.className = 'header-utility';
   bar.append(list);
@@ -259,7 +290,7 @@ export default async function init(el) {
   const nav = buildNav(el, navSection);
   main.append(buildBrand(brandSection));
   if (nav) main.append(nav);
-  main.append(cta, buildToggle(el));
+  main.append(cta, conciergeButton('header-concierge-mobile'), buildToggle(el));
 
   const content = document.createElement('div');
   content.className = 'header-content';

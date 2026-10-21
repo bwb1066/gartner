@@ -97,6 +97,26 @@ header {
     }
   }
 
+  /* ---------- Brand Concierge trigger ---------- */
+  .header-concierge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-navy);
+
+    &:hover {
+      color: var(--color-blue);
+    }
+  }
+
+  .header-utility-concierge {
+    display: none;
+  }
+
   /* ---------- nav (mobile: drawer) ---------- */
   .header-nav {
     display: none;
@@ -247,7 +267,7 @@ header {
       }
 
       /* thin vertical rules between items */
-      > li + li::before {
+      > li + li:not(.header-utility-concierge)::before {
         content: "";
         width: 1px;
         height: 16px;
@@ -270,6 +290,14 @@ header {
       > li:last-child a {
         padding-inline-end: 0;
       }
+    }
+
+    .header-utility-concierge {
+      display: flex;
+    }
+
+    .header-concierge-mobile {
+      display: none;
     }
 
     .header-search-toggle {

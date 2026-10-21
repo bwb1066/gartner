@@ -80,3 +80,8 @@
     }
   }
 }
+
+/* an authored image replaces the built-in quadrant motif */
+.section.has-callout-art:has(> .block-content > .callout):not(.light) {
+  background: linear-gradient(180deg, #2459ad 0%, #163a82 100%);
+}
