@@ -1,62 +1,31 @@
 @font-face {
-  font-family: Montserrat;
+  font-family: Figtree;
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 300 900;
   font-display: swap;
-  src: url("/styles/fonts/montserrat.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF,
-    U+0131,
-    U+0152-0153,
-    U+02BB-02BC,
-    U+02C6,
-    U+02DA,
-    U+02DC,
-    U+0304,
-    U+0308,
-    U+0329,
-    U+2000-206F,
-    U+20AC,
-    U+2122,
-    U+2191,
-    U+2193,
-    U+2212,
-    U+2215,
-    U+FEFF,
-    U+FFFD;
+  src: url("/styles/fonts/figtree.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: Montserrat;
+  font-family: Figtree;
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 300 900;
   font-display: swap;
-  src: url("/styles/fonts/montserrat-italic.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF,
-    U+0131,
-    U+0152-0153,
-    U+02BB-02BC,
-    U+02C6,
-    U+02DA,
-    U+02DC,
-    U+0304,
-    U+0308,
-    U+0329,
-    U+2000-206F,
-    U+20AC,
-    U+2122,
-    U+2191,
-    U+2193,
-    U+2212,
-    U+2215,
-    U+FEFF,
-    U+FFFD;
+  src: url("/styles/fonts/figtree-italic.woff2") format("woff2");
+}
+
+/* Arial scaled to Figtree's metrics, so the late font swap doesn't shift layout. */
+@font-face {
+  font-family: "Figtree Fallback";
+  size-adjust: 100%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+  src: local("Arial");
 }
 
 :root {
   /* grid */
-  --grid-container-width: 83.4%;
   --grid-column-width: calc(var(--grid-container-width) / 12);
   --grid-gutter-width: 8.3%;
 
@@ -68,8 +37,8 @@
   --spacing-s: 8px;
   --spacing-xs: 4px;
 
-  /* color schemes */
-  color-scheme: light dark;
+  /* Gartner has no dark mode; pin light so OS dark mode doesn't flip the palette. */
+  color-scheme: light;
 
   /* color tokens */
   --color-gray-100: #f1f1f1;
@@ -159,23 +128,37 @@
   --color-dark-base: 0 0 0;
   --color-light: rgb(255 255 255);
   --color-dark: rgb(0 0 0);
-  --color-text: light-dark(var(--color-dark), var(--color-light));
-  --color-link: light-dark(var(--color-gray-900), var(--color-gray-100));
-  --color-brand: var(--color-purple-500);
-  --color-accent: light-dark(var(--color-magenta-600), var(--color-magenta-500));
-  --color-background: light-dark(var(--color-light), var(--color-dark));
-  --color-shaded: light-dark(#f9f9f9, #111);
+
+  /* Gartner palette (sampled from gartner.com) */
+  --color-navy: #002869;
+  --color-navy-deep: #011d4b;
+  --color-blue: #006ac7;
+  --color-blue-hover: #0057af;
+  --color-blue-bright: #1f96ff;
+  --color-blue-pale: #b8deff;
+  --color-sky: #e0f1ff;
+  --color-ink: #00002d;
+  --color-slate: #505678;
+  --color-legal: #2e3158;
+  --color-text: var(--color-ink);
+  --color-heading: var(--color-navy);
+  --color-link: var(--color-blue);
+  --color-brand: var(--color-navy);
+  --color-accent: var(--color-blue-bright);
+  --color-background: var(--color-light);
+  --color-shaded: var(--color-sky);
 
   /* fonts */
-  --font-family: montserrat, "Trebuchet MS", sans-serif;
+  --font-family: figtree, "Figtree Fallback", arial, sans-serif;
+  --fallback-font-family: "Figtree Fallback", arial, sans-serif;
 
-  /* headings */
-  --heading-font-size-xxl: 32.44px;
-  --heading-font-size-xl: 28.83px;
-  --heading-font-size-l: 25.63px;
-  --heading-font-size-m: 22.78px;
-  --heading-font-size-s: 20.25px;
-  --heading-font-size-xs: 18px;
+  /* headings (mobile; desktop sizes below) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 22px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
   --heading-line-height: 1.15;
 
   /* body */
@@ -186,19 +169,20 @@
   --body-font-size-m: 16px;
   --body-font-size-s: 14px;
   --body-font-size-xs: 12px;
-  --body-line-height: 1.6;
+  --body-line-height: 1.5;
+
+  /* layout: 1328px content, 56px gutters on desktop */
+  --gutter: 24px;
+  --grid-container-width: min(1328px, calc(100% - (2 * var(--gutter))));
+  --section-spacing: 48px;
+  --radius: 2px;
+
+  /* ↗ arrow used on CTAs and arrow links */
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 12 12 4M5.5 4H12v6.5' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E");
 
   /* misc */
   --header-height: 64px;
   --breadcrumb-height: 24px;
-}
-
-.light-scheme {
-  color-scheme: light;
-}
-
-.dark-scheme {
-  color-scheme: dark;
 }
 
 html {
@@ -209,10 +193,11 @@ body {
   margin: 0;
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: "Trebuchet MS", sans-serif;
+  font-family: var(--fallback-font-family);
   font-size: var(--body-font-size-m);
   line-height: var(--body-line-height);
   padding: var(--header-height) 0 0;
+  -webkit-font-smoothing: antialiased;
 
   &.session {
     /* only allow font loading if a session */
@@ -238,70 +223,198 @@ header {
 
 a {
   color: var(--color-link);
+  text-decoration: none;
 
+  &:hover {
+    text-decoration: underline;
+  }
+
+  /* bold link → solid blue CTA; italic link → arrow text link */
   &.btn {
-    display: inline-block;
-    line-height: 1;
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
     text-decoration: none;
-    border: 2px solid;
-    padding: 8px 12px;
     box-sizing: border-box;
 
-    &.btn-outline {
-      background: transparent;
+    &::after {
+      content: "";
+      flex: none;
+      width: 14px;
+      height: 14px;
+      background: currentcolor;
+      mask: var(--icon-arrow) center / contain no-repeat;
     }
   }
 
+  &.btn-primary,
   &.btn-accent {
-    color: #fff;
-    background: var(--color-accent);
-    border: 2px solid var(--color-accent);
+    min-height: 56px;
+    padding: 16px 32px;
+    border: 1px solid var(--color-blue);
+    border-radius: var(--radius);
+    background: var(--color-blue);
+    color: var(--color-light);
 
-    &.btn-outline {
-      color: var(--color-accent);
+    &:hover {
+      border-color: var(--color-blue-hover);
+      background: var(--color-blue-hover);
     }
-  }
-
-  &.btn-primary {
-    color: var(--color-background);
-    background-color: var(--color-text);
-    border: 2px solid var(--color-text);
 
     &.btn-outline {
-      color: var(--color-text);
       background: transparent;
+      color: var(--color-blue);
     }
   }
 
   &.btn-secondary {
-    color: var(--color-background);
-    background-color: var(--color-gray-500);
-    border: 2px solid var(--color-gray-500);
+    padding: 0;
+    color: var(--color-blue);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 24px;
 
-    &.btn-outline {
-      color: var(--color-gray-500);
+    &:hover {
+      text-decoration: underline;
     }
   }
 
   &.btn-negative {
-    color: #fff;
-    background-color: var(--color-red-600);
-    border: 2px solid var(--color-red-600);
-
-    &.btn-outline {
-      color: var(--color-red-600);
-    }
+    min-height: 56px;
+    padding: 16px 32px;
+    border-radius: var(--radius);
+    background: var(--color-red-600);
+    color: var(--color-light);
   }
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
 }
 
 /* sections */
 .section {
   display: block;
+  padding-block: var(--section-spacing);
 
-  > .default-content {
+  > .default-content,
+  > .block-content {
     max-width: var(--grid-container-width);
     margin: 0 auto;
+  }
+
+  /* the hero runs full-bleed and centres its own content; blocks after it don't */
+  > .block-content:has(> .hero) {
+    max-width: none;
+
+    > :not(.hero) {
+      max-width: var(--grid-container-width);
+      margin-inline: auto;
+    }
+  }
+
+  &:empty {
+    display: none;
+  }
+
+  /* `style: navy` (or a dark `background`) — Gartner's signature navy band */
+  &.navy,
+  &.dark {
+    background: var(--color-navy);
+  }
+
+  &.navy,
+  &.dark,
+  &:has(.hero, .cards:not(.plain)):not(.light),
+  &:has(.callout):not(.light),
+  .dark-scheme {
+    --color-text: var(--color-light);
+    --color-heading: var(--color-light);
+    --color-link: var(--color-blue-bright);
+
+    color: var(--color-text);
+
+    a.btn-primary {
+      border-color: var(--color-light);
+      background: var(--color-light);
+      color: var(--color-navy);
+
+      &:hover {
+        border-color: var(--color-sky);
+        background: var(--color-sky);
+      }
+    }
+
+    a.btn-secondary {
+      color: var(--color-blue-bright);
+    }
+  }
+
+  /*
+   * Navy bands are inferred from the blocks a section holds, so the home page
+   * renders like gartner.com with no section-metadata. `style: navy` / `light`
+   * still force either way.
+   */
+  &:has(.hero, .cards:not(.plain)):not(.light) {
+    background: var(--color-navy);
+  }
+
+  /* `style: sky` — the pale-blue panel (newsletter, footer) */
+  &.sky {
+    background: var(--color-sky);
+  }
+
+  /* a hero band has its own padding */
+  &:has(.hero) {
+    padding-top: 0;
+  }
+
+  /* eyebrow: a short line authored just above a heading */
+  > .default-content > p:has(+ h2, + h1) {
+    margin-bottom: 16px;
+    color: var(--color-heading);
+    font-size: var(--body-font-size-l);
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  > .default-content + .block-content,
+  > .block-content + .default-content {
+    margin-top: 32px;
+  }
+
+  /* long copy reads at gartner.com's ~840px measure */
+  > .default-content > p {
+    max-width: 840px;
+  }
+
+  /* "Gartner Conferences" over "Real-world connections": small bold label, big light display line */
+  &:has(.cards.conferences) > .default-content {
+    > h2 {
+      font-weight: 600;
+    }
+
+    > h2 + h3 {
+      margin-top: 24px;
+      font-size: var(--heading-font-size-xxl);
+      font-weight: 400;
+    }
+  }
+
+  /* image + copy (Join Us): a section whose text starts with an image goes split — art left, copy right */
+  main & > .default-content > p:has(> picture:only-child) img {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  /* `style: tight` drops the vertical padding (stacked bands) */
+  &.tight {
+    padding-block: 0;
   }
 }
 
@@ -310,7 +423,6 @@ main {
   ol {
     padding-inline-start: 24px;
 
-    /* Reduce nested lists even further */
     ul,
     ol {
       padding-inline-start: 12px;
@@ -323,7 +435,7 @@ button {
 }
 
 li {
-  margin-block: 1em;
+  margin-block: 0.5em;
 }
 
 h1,
@@ -332,8 +444,16 @@ h3,
 h4,
 h5,
 h6 {
+  margin-block: 0 0.5em;
+  color: var(--color-heading);
   font-weight: 600;
   line-height: var(--heading-line-height);
+}
+
+/* Gartner's display headings are regular weight; sub-heads are semibold. */
+h1,
+h2 {
+  font-weight: 400;
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
@@ -342,6 +462,10 @@ h3 { font-size: var(--heading-font-size-l); }
 h4 { font-size: var(--heading-font-size-m); }
 h5 { font-size: var(--heading-font-size-s); }
 h6 { font-size: var(--heading-font-size-xs); }
+
+p {
+  margin-block: 0 1em;
+}
 
 strong {
   font-weight: 600;
@@ -364,15 +488,79 @@ svg {
   height: 20px;
 }
 
-/* @media (width >= 600px) {} */
-
-/* @media (width >= 900px) {} */
-
-/* @media (width >= 1200px) {} */
-
-@media (width >= 1440px) {
+@media (width >= 900px) {
   :root {
-    --grid-container-width: 1200px;
+    --gutter: 56px;
+    --section-spacing: 80px;
+    --header-height: 165px; /* 41px utility bar + 124px main row (set here, not in header.css, to avoid CLS) */
+    --heading-font-size-xxl: 48px;
+    --heading-font-size-xl: 36px;
+    --heading-font-size-l: 32px;
+    --heading-font-size-m: 24px;
+    --heading-font-size-s: 20px;
+    --heading-font-size-xs: 18px;
+  }
+
+  h1 { line-height: 1.1; }
+  h3 { line-height: 1.19; }
+
+  .section > .default-content > p {
+    font-size: var(--body-font-size-l);
+    line-height: 30px;
+  }
+
+  /*
+   * split image + copy (Join Us): an image-only paragraph as the 1st or 2nd
+   * line of a section's text puts the art left, the copy centred on the right.
+   */
+  main .section > .default-content:is(
+    :has(> p:first-child > picture:only-child),
+    :has(> p:nth-child(2) > picture:only-child)
+  ) {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    column-gap: 13%;
+
+    > * {
+      grid-column: 2;
+    }
+
+    > p:is(:first-child, :nth-child(2)):has(> picture:only-child) {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      align-self: center;
+      margin: 0;
+
+      img {
+        display: block;
+        margin: 0;
+      }
+    }
+  }
+
+  /* place the copy explicitly — auto-placement would backfill row 1 */
+  main .section > .default-content:has(> p:first-child > picture:only-child) {
+    > :nth-child(2) { grid-row: 2; }
+    > :nth-child(3) { grid-row: 3; }
+    > :nth-child(4) { grid-row: 4; }
+    > :nth-child(5) { grid-row: 5; }
+  }
+
+  main .section > .default-content:has(> p:nth-child(2) > picture:only-child) {
+    > :nth-child(1) { grid-row: 2; }
+    > :nth-child(3) { grid-row: 3; }
+    > :nth-child(4) { grid-row: 4; }
+    > :nth-child(5) { grid-row: 5; }
+
+    /* the eyebrow keeps its style even though the image now follows it */
+    > p:first-child {
+      margin-bottom: 16px;
+      color: var(--color-heading);
+      font-size: var(--body-font-size-l);
+      font-weight: 600;
+      line-height: 24px;
+    }
   }
 }
 

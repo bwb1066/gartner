@@ -1,0 +1,225 @@
+.cards {
+  .cards-list {
+    display: grid;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cards-item {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .cards-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    p {
+      margin: 0 0 16px;
+    }
+  }
+
+  .cards-media img {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .cards-eyebrow {
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .cards-title {
+    margin: 0 0 16px;
+    color: var(--color-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  /* the CTA always sits at the foot of the card */
+  .cards-cta {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .cards-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-link);
+    font-size: 18px;
+    line-height: 24px;
+
+    &::after {
+      content: "";
+      flex: none;
+      width: 13px;
+      height: 13px;
+      background: currentcolor;
+      mask: var(--icon-arrow) center / contain no-repeat;
+    }
+  }
+
+  /* ---------- tiles: ruled feature columns ---------- */
+  &.tiles {
+    .cards-list {
+      gap: 0;
+    }
+
+    .cards-item {
+      position: relative;
+      padding: 24px 0 24px 24px;
+      border-inline: 1px solid transparent;
+      border-inline-start-color: currentcolor;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    /* hover (gartner.com): the tile darkens, gains a right rule, its link lightens and the arrow slides out */
+    .cards-item:hover,
+    .cards-item:focus-within {
+      border-inline-end-color: currentcolor;
+      background: var(--color-navy-deep);
+
+      .cards-link {
+        color: var(--color-blue-pale);
+        gap: 24px;
+        text-decoration: none;
+      }
+    }
+
+    .cards-link {
+      font-size: 20px;
+      transition: color 0.2s, gap 0.2s;
+    }
+
+    /* the whole tile is the link's hit area */
+    .cards-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .cards-title {
+      margin-bottom: 24px;
+      font-size: 18px;
+    }
+
+    .cards-body p:not(.cards-cta) {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  /* ---------- conferences: big titles; an image fills the card behind them ---------- */
+  &.conferences {
+    .cards-item.has-media {
+      position: relative;
+      min-height: 420px;
+      padding: 32px 24px;
+      overflow: hidden;
+      background: var(--color-ink);
+
+      .cards-media {
+        position: absolute;
+        inset: 0;
+
+        p {
+          margin: 0;
+        }
+
+        img {
+          width: 100%;
+          height: 100%;
+          margin: 0;
+          object-fit: cover;
+          object-position: 50% 100%;
+        }
+      }
+
+      .cards-body {
+        position: relative;
+        flex: none;
+      }
+
+      .cards-cta {
+        margin-top: 0;
+      }
+    }
+
+    .cards-title {
+      margin-bottom: 16px;
+      font-size: 24px;
+      line-height: 1.19;
+    }
+
+    .cards-body p:not(.cards-cta) {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+}
+
+@media (width >= 600px) {
+  .cards {
+    .cards-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 56px;
+    }
+
+    &.tiles .cards-list {
+      gap: 24px 0;
+    }
+  }
+}
+
+@media (width >= 900px) {
+  .cards {
+    /* insights: two columns of ~270px items, inset like gartner.com */
+    &:not(.tiles, .conferences) .cards-list {
+      max-width: 800px;
+      padding-inline-start: 92px;
+      gap: 72px 120px;
+    }
+
+    &.tiles .cards-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    &.tiles .cards-item {
+      padding-inline-end: 24px;
+    }
+
+    &.conferences .cards-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+      padding-inline: 28px;
+    }
+
+    /* image cards run edge to edge of the container, at the art's 440:586 shape */
+    &.conferences .cards-list:has(.has-media) {
+      padding-inline: 0;
+    }
+
+    &.conferences .cards-item.has-media {
+      aspect-ratio: 440 / 586;
+      min-height: 0;
+      padding: 40px;
+    }
+
+    &.conferences .cards-title {
+      font-size: 32px;
+    }
+  }
+}

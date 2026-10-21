@@ -100,3 +100,46 @@
     }
   }
 }
+
+/* ---------- `columns (dividers)`: gartner.com's feature row — ruled columns, arrow link at the foot ---------- */
+.columns.dividers {
+  --columns-gap: 0;
+
+  .row {
+    align-items: stretch;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0 24px 24px;
+    border-inline-start: 1px solid currentcolor;
+
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin-bottom: 24px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    /* the CTA link (italic → arrow link) always sits at the bottom */
+    p:has(> .btn) {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+  }
+}
+
+@media (width >= 900px) {
+  .columns.dividers .col {
+    padding-inline-end: 24px;
+  }
+}

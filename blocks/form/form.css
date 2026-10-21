@@ -1,0 +1,177 @@
+.form {
+  form {
+    display: grid;
+    gap: 16px;
+  }
+
+  .form-step {
+    display: grid;
+    gap: 16px;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .form-field {
+    display: grid;
+    gap: 6px;
+  }
+
+  label {
+    color: var(--color-navy);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 54px;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-slate);
+    border-radius: 0;
+    background: var(--color-light);
+    color: var(--color-ink);
+    font-size: 16px;
+
+    &:focus {
+      outline: 2px solid var(--color-blue);
+      outline-offset: -1px;
+    }
+  }
+
+  .form-submit {
+    justify-self: end;
+    min-height: 54px;
+    padding: 16px 28px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--color-blue);
+    color: var(--color-light);
+    font-size: 16px;
+    font-weight: 600;
+
+    &:hover {
+      background: var(--color-blue-hover);
+    }
+  }
+
+  .form-back {
+    justify-self: start;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--color-blue);
+    font-weight: 600;
+  }
+
+  .form-note,
+  .form-intro {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-ink);
+
+    p {
+      margin: 0 0 8px;
+    }
+
+    h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+  }
+
+  .form-intro p:first-of-type {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .form-state h4 {
+    margin: 0 0 8px;
+    color: var(--color-navy);
+  }
+}
+
+/* The newsletter: a pale-blue panel — beside the insights list when nestled, else its own band. */
+.newsletter-panel,
+.section:has(> .block-content > .form) {
+  --color-text: var(--color-ink);
+  --color-heading: var(--color-navy);
+  --color-link: var(--color-blue);
+
+  color: var(--color-ink);
+}
+
+.newsletter-panel {
+  margin-top: 48px;
+  padding: 32px 24px;
+  background: var(--color-sky);
+
+  > .default-content,
+  > .block-content {
+    max-width: none;
+    margin: 0;
+  }
+
+  h3 {
+    margin-bottom: 8px;
+  }
+
+  > .block-content {
+    margin-top: 24px;
+  }
+}
+
+/* fallback when there's no insights section to sit beside */
+.section:has(> .block-content > .form) {
+  background: var(--color-navy);
+
+  > .default-content,
+  > .block-content {
+    box-sizing: border-box;
+    padding: 24px;
+    background: var(--color-sky);
+  }
+
+  > .block-content {
+    margin-top: 0;
+  }
+}
+
+@media (width >= 900px) {
+  /* insights list left, newsletter panel right (423px, as on gartner.com) */
+  .section.has-newsletter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 423px;
+    column-gap: 56px;
+    align-items: start;
+    padding-inline: max(var(--gutter), calc((100% - 1328px) / 2));
+
+    > .default-content,
+    > .block-content {
+      grid-column: 1;
+      max-width: none;
+      margin-inline: 0;
+    }
+
+    > .newsletter-panel {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      margin-top: 0;
+      padding: 40px 48px;
+    }
+
+    .newsletter-panel h3 {
+      font-size: var(--heading-font-size-l);
+      line-height: 1.19;
+    }
+
+    .newsletter-panel > .default-content > p {
+      font-size: var(--body-font-size-l);
+      line-height: 30px;
+    }
+  }
+}

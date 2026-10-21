@@ -223,3 +223,123 @@
     }
   }
 }
+
+/* ---------- Gartner split hero: navy band, framed headline, art on the right ---------- */
+.hero.hero-split {
+  --min-height: 0;
+
+  overflow: visible;
+  background: var(--color-navy);
+  color: var(--color-light);
+
+  .hero-foreground {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    max-width: var(--grid-container-width);
+    margin: 0 auto;
+    padding: 48px 0;
+    background: none;
+
+    p {
+      margin: 0 0 24px;
+    }
+
+    .fg-text {
+      width: auto;
+      margin: 0;
+    }
+  }
+
+  /* the headline sits between two bright-blue vertical rules */
+  .hero-heading {
+    padding: 8px 24px;
+    border-inline: 4px solid var(--color-blue-bright);
+    color: var(--color-light);
+    font-weight: 400;
+  }
+
+  .hero-heading ~ p {
+    padding-inline-start: 28px;
+    font-size: var(--body-font-size-l);
+    line-height: 30px;
+  }
+
+  .hero-heading ~ p:first-of-type {
+    margin-top: 24px;
+  }
+
+  .hero-detail {
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  a.btn-primary {
+    border-color: var(--color-light);
+    background: var(--color-light);
+    color: var(--color-navy);
+
+    &:hover {
+      border-color: var(--color-sky);
+      background: var(--color-sky);
+    }
+  }
+
+  /* the art sits in the left ~60% of a padded 2280×1104 canvas: crop the empty right side */
+  .fg-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.6;
+    object-fit: cover;
+    object-position: 0 40%;
+  }
+
+  &.hero-text-start img,
+  &.hero-text-end img {
+    object-position: 50% 50%;
+  }
+}
+
+@media (width >= 900px) {
+  .hero.hero-split {
+    position: relative;
+    overflow: hidden;
+
+    /*
+     * gartner.com renders the art large, starting just right of the copy and
+     * bleeding off the viewport edge: canvas ≈ 77.5vw wide from 52% across,
+     * its art (≈42% down the canvas) centred on the copy.
+     */
+    .fg-media {
+      position: absolute;
+      top: 50%;
+      left: 52%;
+      width: 77.5vw;
+      transform: translateY(-42.5%);
+      pointer-events: none;
+
+      p {
+        margin: 0;
+      }
+
+      img {
+        aspect-ratio: auto;
+        object-fit: fill;
+      }
+    }
+
+    .hero-foreground {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      gap: 72px;
+      padding: 88px 0 72px;
+    }
+
+    .hero-heading {
+      padding: 16px 64px 16px 24px;
+    }
+  }
+}

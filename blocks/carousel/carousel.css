@@ -1,0 +1,120 @@
+.carousel {
+  .carousel-track {
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .carousel-slide {
+    position: relative;
+    flex: none;
+    width: min(281px, 75%);
+    margin: 0;
+    scroll-snap-align: start;
+
+    p {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .carousel-nav {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-navy);
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .carousel-prev svg {
+    transform: scaleX(-1);
+  }
+
+  /* ---------- video: tall rounded posters with a play badge ---------- */
+  &.video {
+    .carousel-slide img {
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #1e1e1e;
+    }
+
+    .carousel-play {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgb(0 0 0 / 85%);
+      transform: translate(-50%, -50%);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 50% auto auto 54%;
+        border: 9px solid transparent;
+        border-left: 14px solid #fff;
+        border-right: 0;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
+
+/* copy beside the carousel on desktop (gartner.com "Real human intelligence") */
+@media (width >= 900px) {
+  .section:has(> .block-content > .carousel) {
+    display: grid;
+    grid-template-columns: minmax(0, 622px) minmax(0, 1fr);
+    gap: 72px;
+    padding-inline-start: max(var(--gutter), calc((100% - 1328px) / 2));
+
+    > .default-content {
+      max-width: none;
+      margin: 0;
+    }
+
+    > .block-content {
+      max-width: none;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h2 {
+      font-size: var(--heading-font-size-xxl);
+    }
+  }
+}
