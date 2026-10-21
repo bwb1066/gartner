@@ -1,0 +1,111 @@
+/* Gartner-styled persona panel: pale-blue band, ruled cards, arrow links. */
+main .section:has(.persona-articles) {
+  background: var(--color-sky);
+}
+
+.persona-articles-head {
+  margin-bottom: 32px;
+}
+
+.persona-articles-eyebrow {
+  margin: 0 0 12px;
+  color: var(--color-navy);
+  font-size: var(--body-font-size-l);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.persona-articles-title {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 400;
+}
+
+.persona-articles-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.persona-article-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 24px 28px;
+  border-top: 4px solid var(--color-blue-bright);
+  background: var(--color-light);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+
+  &:hover {
+    box-shadow: 0 8px 24px rgb(0 40 105 / 14%);
+    text-decoration: none;
+    transform: translateY(-2px);
+
+    .persona-article-cta {
+      gap: 16px;
+    }
+  }
+}
+
+.persona-article-title {
+  color: var(--color-navy);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.persona-article-dek {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.persona-article-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--color-blue);
+  font-size: 18px;
+  line-height: 24px;
+  transition: gap 0.2s;
+
+  &::after {
+    content: "";
+    width: 13px;
+    height: 13px;
+    background: currentcolor;
+    mask: var(--icon-arrow) center / contain no-repeat;
+  }
+}
+
+/* Brief fade-in when the persona (and therefore the card set) changes. */
+.persona-articles.is-updated .persona-article-card {
+  animation: persona-article-in 0.4s ease both;
+}
+
+@keyframes persona-article-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (width >= 600px) {
+  .persona-articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .persona-articles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
