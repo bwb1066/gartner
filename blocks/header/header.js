@@ -161,14 +161,14 @@ function buildSearch(hint) {
   form.setAttribute('toolname', 'search_or_ask');
   form.setAttribute('tooldescription', 'Search Gartner or ask the Gartner Concierge a question about insights, research tools, conferences or services. Opens the concierge with the answer.');
   form.innerHTML = '<label><span class="a11y">Search or ask Gartner</span><input type="search" name="keywords" placeholder="Search or ask a question" autocomplete="off" toolparamdescription="A topic or question, e.g. how should a CIO prioritize AI investments"></label>';
-  // Search is answered by the Brand Concierge (grounded on gartner.com), not a results page.
+  // Search is answered by the Brand Chat (grounded on gartner.com), not a results page.
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = form.keywords.value.trim();
     if (!q) return;
     form.keywords.value = '';
     form.classList.remove('is-open');
-    import('../../scripts/brand-concierge-trigger.js').then(({ default: open }) => open(q));
+    import('../../scripts/brand-chat-trigger.js').then(({ default: open }) => open(q));
   });
   if (hint) {
     hint.className = 'header-search-hint';
@@ -196,7 +196,7 @@ function buildSearch(hint) {
  * for personalized search results.") and a bold link is the CTA; both are
  * lifted out — the CTA moves into the main row.
  */
-// Brand Concierge trigger (sparkle icon); opens the shared widget on demand.
+// Brand Chat trigger (sparkle icon); opens the shared widget on demand.
 function conciergeButton(className) {
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -205,7 +205,7 @@ function conciergeButton(className) {
   btn.innerHTML = SPARKLE_SVG;
   btn.querySelector('svg')?.classList.add('header-icon');
   btn.addEventListener('click', async () => {
-    const { default: open } = await import('../../scripts/brand-concierge-trigger.js');
+    const { default: open } = await import('../../scripts/brand-chat-trigger.js');
     open();
   });
   return btn;
